@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Felices 18 meses 💖</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: #ffc0cb; /* Fondo rosado */
+    overflow: hidden;
+    font-family: 'Comic Sans MS', cursive;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Corazones animados */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 5s linear infinite;
+}
+@keyframes float {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-600px) rotate(360deg); opacity: 0; }
+}
+
+/* Estrellas animadas */
+.star {
+    position: absolute;
+    font-size: 15px;
+    color: yellow;
+    animation: twinkle 2s infinite alternate;
+}
+@keyframes twinkle {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+/* Perritos animados */
+.dog {
+    font-size: 120px;
+    animation: wag 1s infinite alternate;
+}
+@keyframes wag {
+    from { transform: rotate(-5deg); }
+    to { transform: rotate(5deg); }
+}
+
+/* Texto */
+.card {
+    z-index: 2;
+    padding: 20px;
+    animation: fadeIn 3s ease;
+    color: white;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+h1 { font-size: 2.2em; margin-bottom: 10px; }
+p { font-size: 1.3em; }
+
+</style>
+</head>
+<body>
+
+<div class="card">
+    <div class="dog">🐶</div>
+    <h1>Felices 18 meses, amor de mi vida 💖</h1>
+    <p>Eres todo lo que siempre soñé,<br>gracias por hacerme tan feliz</p>
+</div>
+
+<script>
+// Crear muchos corazones
+for(let i=0; i<50; i++){
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * 100 + "%";
+    heart.style.fontSize = (15 + Math.random()*25) + "px";
+    heart.style.animationDuration = (3 + Math.random()*3) + "s";
+    document.body.appendChild(heart);
+}
+
+// Crear muchas estrellas
+for(let i=0; i<30; i++){
+    let star = document.createElement("div");
+    star.className = "star";
+    star.innerText = "⭐";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.fontSize = (10 + Math.random()*15) + "px";
+    document.body.appendChild(star);
+}
+
+// Crear perritos extra moviéndose
+for(let i=0; i<10; i++){
+    let dog = document.createElement("div");
+    dog.className = "dog";
+    dog.innerText = "🐶";
+    dog.style.position = "absolute";
+    dog.style.left = Math.random() * 90 + "%";
+    dog.style.top = Math.random() * 60 + "%";
+    dog.style.fontSize = (80 + Math.random()*50) + "px";
+    document.body.appendChild(dog);
+}
+</script>
+
+</body>
+</html>
